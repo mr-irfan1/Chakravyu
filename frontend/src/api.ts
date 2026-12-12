@@ -89,8 +89,12 @@ async function readJson<T>(response: Response): Promise<T> {
   return body as T
 }
 
+const API_URL = import.meta.env.VITE_API_URL
+
 export async function fetchDashboard(signal?: AbortSignal): Promise<DashboardData> {
-  return readJson<DashboardData>(await fetch('/api/dashboard', { signal }))
+  return readJson<DashboardData>(
+    await fetch(`${API_URL}/api/dashboard`, { signal })
+  )
 }
 
 export async function simulateCascade(
