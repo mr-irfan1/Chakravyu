@@ -106,7 +106,7 @@ export async function simulateCascade(
   },
 ): Promise<CascadeComparison> {
   return readJson<CascadeComparison>(
-    await fetch('/api/cascade/simulate', {
+    await fetch(`${API_URL}/api/cascade/simulate`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(input),
