@@ -6,6 +6,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
+from fastapi.middleware.cors import CORSMiddleware
 import pandas as pd
 from fastapi import FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
@@ -20,7 +21,16 @@ FRONTEND_DIST = PROJECT_ROOT / "code" / "dist"
 
 app = FastAPI(title="Chakravyu API")
 
-
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "https://chakravyu-omega.vercel.app",
+        "http://localhost:5173",
+    ],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 class CascadeRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
