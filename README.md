@@ -95,9 +95,7 @@ pip install -r requirements.txt
 # 4. Run the automated test suite
 python -m pytest -v tests/
 
-# 5. Launch the Streamlit app
-streamlit run app.py
-```
+
 
 ### React dashboard with FastAPI
 
